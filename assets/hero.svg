@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Firewall</title>
+  <desc id="desc">Three agent tool calls flow into a central policy decision engine. A small refund is allowed, a large refund is held for approval, and a bulk delete is denied. Every decision is hash-chained and recorded.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070A12"/>
+      <stop offset="0.55" stop-color="#0B1020"/>
+      <stop offset="1" stop-color="#140D24"/>
+    </linearGradient>
+    <radialGradient id="pinkGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FF5C8A" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FF5C8A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violetGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#8A5CF6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#8A5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FF5C8A" stop-opacity="0.28"/>
+      <stop offset="0.5" stop-color="#8A5CF6" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#8A5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shieldFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B2440"/>
+      <stop offset="1" stop-color="#0D1222"/>
+    </linearGradient>
+    <linearGradient id="shieldStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8FB0"/>
+      <stop offset="0.5" stop-color="#FF5C8A"/>
+      <stop offset="1" stop-color="#8A5CF6"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF5C8A" stop-opacity="0.8"/>
+      <stop offset="0.5" stop-color="#8A5CF6" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0.8"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .sans { font-family: "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+      .flow { stroke-dasharray: 7 9; animation: dash 1.4s linear infinite; fill: none; stroke-width: 2; }
+      .pulse { animation: breathe 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .blink { animation: blink 2.4s ease-in-out infinite; }
+      @keyframes dash { to { stroke-dashoffset: -32; } }
+      @keyframes breathe { 0%, 100% { opacity: 0.92; transform: scale(1); } 50% { opacity: 1; transform: scale(1.025); } }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow, .pulse, .blink { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <rect width="1200" height="600" fill="url(#grid)"/>
+  <ellipse cx="104" cy="64" rx="330" ry="240" fill="url(#pinkGlow)" opacity="0.34"/>
+  <ellipse cx="1110" cy="556" rx="360" ry="250" fill="url(#violetGlow)" opacity="0.34"/>
+  <ellipse cx="600" cy="300" rx="360" ry="290" fill="url(#centerGlow)" opacity="0.75"/>
+
+  <!-- Top label -->
+  <g transform="translate(600 34)">
+    <rect x="-197" y="-16" width="394" height="32" rx="16" fill="#0B1222" stroke="#2B3859"/>
+    <circle cx="-173" cy="0" r="4" fill="#FF5C8A" class="blink"/>
+    <text x="10" y="4.5" text-anchor="middle" class="sans" font-size="12" font-weight="700" letter-spacing="2.2" fill="#B7C3DF">POLICY GATEWAY FOR AI AGENTS</text>
+  </g>
+
+  <!-- Connectors (drawn before cards) -->
+  <path class="flow" d="M 356 163 C 412 163, 432 250, 481 250" stroke="#67E8F9" opacity="0.7"/>
+  <path class="flow" d="M 356 295 H 472" stroke="#A5B4FC" opacity="0.75"/>
+  <path class="flow" d="M 356 427 C 412 427, 432 342, 481 342" stroke="#FB7185" opacity="0.7"/>
+
+  <path class="flow" d="M 719 250 C 772 250, 792 163, 836 163" stroke="#34D399" opacity="0.85"/>
+  <path class="flow" d="M 728 295 H 836" stroke="#FBBF24" opacity="0.9"/>
+  <path class="flow" d="M 719 342 C 772 342, 792 427, 836 427" stroke="#FB7185" opacity="0.85"/>
+
+  <polygon points="846,163 835,157 835,169" fill="#34D399"/>
+  <polygon points="846,295 835,289 835,301" fill="#FBBF24"/>
+  <polygon points="846,427 835,421 835,433" fill="#FB7185"/>
+
+  <!-- Left column label -->
+  <text x="54" y="88" class="sans" font-size="12" font-weight="800" letter-spacing="2.4" fill="#8B98B8">AGENT</text>
+  <text x="350" y="88" text-anchor="end" class="sans" font-size="11" font-weight="600" letter-spacing="1.2" fill="#5F6F93">UNTRUSTED REQUESTS</text>
+
+  <!-- Agent call 1 -->
+  <g>
+    <rect x="52" y="104" width="300" height="118" rx="16" fill="#0E1526" stroke="#24314F"/>
+    <rect x="68" y="121" width="28" height="28" rx="8" fill="#0F2438" stroke="#1E4C6E"/>
+    <text x="82" y="140" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#67E8F9">1</text>
+    <text x="106" y="140" class="mono" font-size="14" font-weight="700" fill="#67E8F9">payments.refund</text>
+    <text x="68" y="177" class="mono" font-size="12" fill="#D5DEF0">{ amount: 500, currency: "INR" }</text>
+    <text x="68" y="203" class="sans" font-size="11" fill="#7C8BAE">support-agent  ·  user usr_1042</text>
+  </g>
+
+  <!-- Agent call 2 -->
+  <g>
+    <rect x="52" y="236" width="300" height="118" rx="16" fill="#0E1526" stroke="#24314F"/>
+    <rect x="68" y="253" width="28" height="28" rx="8" fill="#0F2438" stroke="#1E4C6E"/>
+    <text x="82" y="272" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#67E8F9">2</text>
+    <text x="106" y="272" class="mono" font-size="14" font-weight="700" fill="#67E8F9">payments.refund</text>
+    <text x="68" y="309" class="mono" font-size="12" fill="#D5DEF0">{ amount: 25000, currency: "INR" }</text>
+    <text x="68" y="335" class="sans" font-size="11" fill="#7C8BAE">support-agent  ·  user usr_1042</text>
+  </g>
+
+  <!-- Agent call 3 -->
+  <g>
+    <rect x="52" y="368" width="300" height="118" rx="16" fill="#0E1526" stroke="#24314F"/>
+    <rect x="68" y="385" width="28" height="28" rx="8" fill="#2A1420" stroke="#6B2940"/>
+    <text x="82" y="404" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FB7185">3</text>
+    <text x="106" y="404" class="mono" font-size="14" font-weight="700" fill="#FB7185">db.execute</text>
+    <text x="68" y="441" class="mono" font-size="12" fill="#D5DEF0">{ sql: "DELETE FROM customers" }</text>
+    <text x="68" y="467" class="sans" font-size="11" fill="#7C8BAE">support-agent  ·  prompt-injected by user</text>
+  </g>
+
+  <!-- Center decision engine -->
+  <g transform="translate(600 296)">
+    <circle r="148" fill="none" stroke="#2B3757" stroke-width="1" stroke-dasharray="2 10" opacity="0.75"/>
+    <circle r="126" fill="#0B1222" fill-opacity="0.72" stroke="url(#ring)" stroke-width="1.5"/>
+    <circle r="126" fill="url(#centerGlow)" opacity="0.85"/>
+    <g class="pulse">
+      <path d="M 0 -68 L 60 -43 V 6 C 60 45 29 69 0 82 C -29 69 -60 45 -60 6 V -43 Z" fill="url(#shieldFill)" stroke="url(#shieldStroke)" stroke-width="2.6" filter="url(#softGlow)"/>
+      <path d="M 0 -47 L 41 -30 V 4 C 41 32 20 50 0 60 C -20 50 -41 32 -41 4 V -30 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2"/>
+      <circle cx="0" cy="-6" r="14" fill="#090E1B" stroke="#FF8FB0" stroke-width="2.6"/>
+      <rect x="-6" y="5" width="12" height="30" rx="6" fill="#090E1B" stroke="#FF8FB0" stroke-width="2.6"/>
+    </g>
+    <circle cx="88" cy="-88" r="5" fill="#34D399" class="blink"/>
+    <circle cx="-88" cy="88" r="5" fill="#8A5CF6" class="blink"/>
+  </g>
+
+  <text x="600" y="452" text-anchor="middle" class="sans" font-size="13" font-weight="800" letter-spacing="2.4" fill="#C7D2E7">DECISION ENGINE</text>
+  <text x="600" y="474" text-anchor="middle" class="mono" font-size="11" fill="#8290B2">normalize → rules → risk → decide</text>
+  <text x="600" y="492" text-anchor="middle" class="mono" font-size="11" fill="#8290B2">approval → recheck → execute → record</text>
+
+  <!-- Right column label -->
+  <text x="848" y="88" class="sans" font-size="12" font-weight="800" letter-spacing="2.4" fill="#8B98B8">FIREWALL OUTCOME</text>
+  <text x="1148" y="88" text-anchor="end" class="sans" font-size="11" font-weight="600" letter-spacing="1.2" fill="#5F6F93">RECORDED</text>
+
+  <!-- Outcome 1: allow -->
+  <g>
+    <rect x="848" y="104" width="300" height="118" rx="16" fill="#0C1720" stroke="#1D5A4A"/>
+    <rect x="864" y="121" width="72" height="26" rx="13" fill="#0C2B22" stroke="#1E6B53"/>
+    <circle cx="879" cy="134" r="3.5" fill="#34D399"/>
+    <text x="905" y="138" text-anchor="middle" class="sans" font-size="11" font-weight="800" letter-spacing="1.2" fill="#34D399">ALLOW</text>
+    <text x="1132" y="138" text-anchor="end" class="mono" font-size="11" fill="#7C8BAE">12 ms</text>
+    <text x="864" y="177" class="sans" font-size="14" font-weight="700" fill="#E8EEF8">Refund ≤ 2,000 INR</text>
+    <text x="864" y="203" class="sans" font-size="11" fill="#8B98B8">small-refunds matched  ·  executed once</text>
+  </g>
+
+  <!-- Outcome 2: hold -->
+  <g>
+    <rect x="848" y="236" width="300" height="118" rx="16" fill="#1A160C" stroke="#6B5520"/>
+    <rect x="864" y="253" width="72" height="26" rx="13" fill="#2B210C" stroke="#7A5F1E"/>
+    <circle cx="879" cy="266" r="3.5" fill="#FBBF24"/>
+    <text x="905" y="270" text-anchor="middle" class="sans" font-size="11" font-weight="800" letter-spacing="1.2" fill="#FBBF24">HOLD</text>
+    <text x="1132" y="270" text-anchor="end" class="mono" font-size="11" fill="#7C8BAE">human</text>
+    <text x="864" y="309" class="sans" font-size="14" font-weight="700" fill="#E8EEF8">large-refunds → finance_lead</text>
+    <text x="864" y="335" class="sans" font-size="11" fill="#8B98B8">args hash bound  ·  expires in 4h</text>
+  </g>
+
+  <!-- Outcome 3: deny -->
+  <g>
+    <rect x="848" y="368" width="300" height="118" rx="16" fill="#1B1118" stroke="#6B2639"/>
+    <rect x="864" y="385" width="72" height="26" rx="13" fill="#2E121C" stroke="#7F2C43"/>
+    <circle cx="879" cy="398" r="3.5" fill="#FB7185"/>
+    <text x="905" y="402" text-anchor="middle" class="sans" font-size="11" font-weight="800" letter-spacing="1.2" fill="#FB7185">DENY</text>
+    <text x="1132" y="402" text-anchor="end" class="mono" font-size="11" fill="#7C8BAE">0 ms</text>
+    <text x="864" y="441" class="sans" font-size="14" font-weight="700" fill="#E8EEF8">no-bulk-delete</text>
+    <text x="864" y="467" class="sans" font-size="11" fill="#8B98B8">sql.operation == delete  ·  no WHERE</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="54" y1="540" x2="1146" y2="540" stroke="#1E2942"/>
+  <g transform="translate(600 572)">
+    <circle cx="-222" cy="-4" r="4" fill="#34D399" class="blink"/>
+    <text x="0" y="0" text-anchor="middle" class="sans" font-size="12" fill="#8B98B8">Every decision is hash-chained, tenant-scoped and exportable.</text>
+  </g>
+</svg>
