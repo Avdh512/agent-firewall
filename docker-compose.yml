@@ -1,0 +1,74 @@
+name: agent-firewall
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-agent_firewall}
+      POSTGRES_USER: ${POSTGRES_USER:-agent_firewall}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-agent_firewall_dev_password}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-agent_firewall} -d ${POSTGRES_DB:-agent_firewall}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  gateway:
+    build:
+      context: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      AGENT_FIREWALL_ENVIRONMENT: development
+      AGENT_FIREWALL_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-agent_firewall}:${POSTGRES_PASSWORD:-agent_firewall_dev_password}@postgres:5432/${POSTGRES_DB:-agent_firewall}
+      AGENT_FIREWALL_CHECKPOINT_BACKEND: postgres
+      AGENT_FIREWALL_CHECKPOINT_POSTGRES_URL: postgresql://${POSTGRES_USER:-agent_firewall}:${POSTGRES_PASSWORD:-agent_firewall_dev_password}@postgres:5432/${POSTGRES_DB:-agent_firewall}
+      AGENT_FIREWALL_ENCRYPTION_KEY: ${AGENT_FIREWALL_ENCRYPTION_KEY:?Set AGENT_FIREWALL_ENCRYPTION_KEY in .env (see .env.example)}
+      AGENT_FIREWALL_JUDGE_MODEL: ${AGENT_FIREWALL_JUDGE_MODEL:-}
+      AGENT_FIREWALL_CORS_ORIGINS: http://localhost:${CONSOLE_PORT:-3000},http://127.0.0.1:${CONSOLE_PORT:-3000}
+    # Seed the demo tenant, then serve. Tokens land in the gateway_data volume at /app/data/demo.env.
+    command:
+      [
+        "sh",
+        "-c",
+        "python scripts/seed_demo.py --env-out /app/data/demo.env && exec uvicorn gateway.main:app --host 0.0.0.0 --port 8000",
+      ]
+    ports:
+      - "${GATEWAY_PORT:-8000}:8000"
+    volumes:
+      - gateway_data:/app/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  console:
+    build:
+      context: ./console
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://127.0.0.1:8000}
+    restart: unless-stopped
+    depends_on:
+      gateway:
+        condition: service_healthy
+    ports:
+      - "${CONSOLE_PORT:-3000}:3000"
+
+volumes:
+  pgdata:
+  gateway_data:

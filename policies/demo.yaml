@@ -1,0 +1,78 @@
+version: 1
+default: deny
+
+risk_judge:
+  enabled: true
+  approval_threshold: 0.6
+  deny_threshold: 0.9
+  approvers: [security_engineer]
+  expires_in: 4h
+
+rules:
+  - id: refund-guardrails
+    description: "Refund pace limits across all INR refunds"
+    tool: payments.refund
+    when: args.currency == 'INR'
+    effect: allow
+    approvers: [finance_lead]
+    expires_in: 4h
+    limits:
+      rate:
+        max: 20
+        window: 1h
+        on_exceed: require_approval
+        scope: agent
+      budget:
+        field: args.amount
+        max: 50000
+        window: 1d
+        on_exceed: require_approval
+        scope: tenant
+
+  - id: small-refunds
+    description: "Refund of 2000 INR or less"
+    tool: payments.refund
+    when: args.amount <= 2000 and args.currency == 'INR'
+    effect: allow
+
+  - id: large-refunds
+    description: "Refund above 2000 INR"
+    tool: payments.refund
+    when: args.amount > 2000 and args.currency == 'INR'
+    effect: require_approval
+    approvers: [finance_lead]
+    expires_in: 4h
+
+  - id: db-read-only
+    description: "Read-only SQL queries"
+    tool: db.execute
+    when: sql.valid and sql.operation == 'select'
+    effect: allow
+
+  - id: no-bulk-delete
+    description: "DELETE without a WHERE clause is blocked"
+    tool: db.execute
+    when: sql.operation == 'delete' and not sql.has_where
+    effect: deny
+
+  - id: masked-notes
+    description: "Mask customer email in support notes"
+    tool: support.add_note
+    when: 'true'
+    effect: modify
+    modifications:
+      - path: args.customer_email
+        op: mask_email
+
+  - id: external-email-review
+    description: "Outbound email is scored by the risk judge"
+    tool: support.send_email
+    when: 'true'
+    effect: allow
+    risk_judge: true
+
+  - id: customer-lookup
+    description: "Support can look up a customer profile"
+    tool: support.lookup_customer
+    when: 'true'
+    effect: allow

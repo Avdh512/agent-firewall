@@ -24,6 +24,7 @@ node_modules/
 console/.next/
 console/out/
 console/.env.local
+*.tsbuildinfo
 
 # Editors
 .vscode/

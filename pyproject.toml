@@ -8,7 +8,8 @@ version = "0.1.0"
 description = "Policy-enforcing firewall and approval gateway for AI agent tool calls"
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Avdh512" }]
 dependencies = [
   "fastapi>=0.115",
@@ -50,4 +51,4 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
-ignore = ["B008"]
+ignore = ["B008", "E501"]
