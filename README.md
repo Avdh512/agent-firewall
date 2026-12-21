@@ -267,7 +267,7 @@ python scripts/demo.py
 
 ## 🖥️ Approval console
 
-`console/` is a Next.js 16 App Router console with three role-aware views. It uses a warm-paper "security ledger" layout: an ink rail, a serif display hierarchy, a compact status strip, and the approval queue above the fold.
+`console/` is a Next.js 16 App Router console with three role-aware views. It uses a cool-paper "security ledger" layout: an ink rail, a serif display hierarchy, a compact status strip, and the approval queue above the fold.
 
 <img src="assets/console.png" width="860" alt="Agent Firewall approval console: status strip and approval queue showing a held 25,000 INR refund">
 
